@@ -32,7 +32,7 @@ function homeView(){
   $('#openChecks').textContent='기준 이탈 '+reviewed.length+'건 보기　→';
   $('#products').innerHTML=catalog.map((c,i)=>{
     const lots=orders().filter(o=>o.품목===c.product&&o.맛===c.flavor);
-    return `<button class="tile" data-catalog="${i}"><img src="assets/${c.photo}.jpg" alt=""><span class="tile-text"><small>삼청동 ${c.product}</small><strong>${c.flavor}</strong><span>생산 기록 ${lots.length}건 <b aria-hidden="true">↗</b></span></span></button>`;
+    return `<button class="tile" data-catalog="${i}"><img src="assets/${c.photo}.jpg" alt=""><span class="tile-text"><strong>${c.product} <span>${c.flavor}</span></strong><small>생산 기록 ${lots.length}건</small></span></button>`;
   }).join('');
 }
 function showChecks(){

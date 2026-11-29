@@ -1,30 +1,142 @@
-/* Product shelf and the production workbook share the shop's warm paper palette. */
-:root{--paper:#fcfaf7;--ink:#342820;--leaf:#543927;--line:#e1d9ce;--dim:#695f57;--butter:#e6b85e;--white:#fff;letter-spacing:-.027em}
-[hidden]{display:none!important}
-.frame{max-width:1180px;width:calc(100% - 64px)}
-.mast{height:68px}.mast .brand-home{border:0;background:none;padding:0;display:flex}.mast img{width:134px}.mast .plain{font-size:.8rem;border-color:var(--line);padding:.36rem .65rem}
-.cover{display:grid;grid-template-columns:.95fr 1.05fr;overflow:hidden;background:#f5ebd3;margin:25px 0 26px;border-radius:16px}
-.cover-text{padding:clamp(26px,3.3vw,52px);align-self:center}
-.cover h1,#producthead h1{margin:0;letter-spacing:-.075em;line-height:1.15;font-size:clamp(34px,3.6vw,54px)}
-.cover p{margin:12px 0 19px;font-size:1rem;color:#554437;line-height:1.65}
-.cover>img{width:100%;height:100%;max-height:340px;min-height:260px;object-fit:cover}
-button.primary{padding:.65rem 1rem}.shelf-head{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 13px;gap:10px}
-.shelf-head h2{margin:0;font-size:1.55rem}.shelf-head span{font-size:.88rem;color:var(--dim)}
-#products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:36px}
-.tile{display:block;text-align:left;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white;transition:box-shadow .15s}
-.tile:hover{border-color:var(--leaf);background:white;box-shadow:0 3px 10px #5e402110}
-.tile img{display:block;width:100%;height:clamp(145px,14vw,195px);object-fit:cover}
-.tile-text{display:grid;padding:14px 17px}.tile-text strong{font-size:1.34rem;margin:0 0 8px}
-.tile-text>span{display:flex;justify-content:space-between;align-items:center;color:#655546;font-weight:500}.tile-text b{font-size:1.05rem}
-.back{border:none;background:none;margin:14px 0 5px;padding:.4rem 0;color:var(--dim)}
-#producthead{display:flex;align-items:center;gap:19px;margin:5px 0 19px}#producthead img{width:96px;height:80px;object-fit:cover;border-radius:9px}
-#producthead h1{font-size:clamp(24px,2.4vw,36px);margin:.12rem 0}#producthead h1 span{font-weight:500}
-nav{gap:0;border:none;background:#f0ebe3;border-radius:10px;padding:4px}nav button{flex:1;border:0;border-radius:7px;padding:.65rem .25rem}nav button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 5px #49371f24}
-.layout{grid-template-columns:220px minmax(0,1fr);gap:24px}aside{background:#f6f2ec}.lot[aria-pressed=true],.versions .inrange,.doclist button[aria-pressed=true]{background:#f7efdc}.eyebrow{color:#76695c}.workhead{border-bottom:1px solid var(--line);padding-bottom:14px}.workhead h2{font-size:clamp(20px,2vw,29px);letter-spacing:-.065em}
-.gauge{background:#fff}.gauge[aria-pressed=true]{background:#fffaf0}
-.rail i{background:#bbcab2}.finding{background:#f6edda}.barline{display:grid;grid-template-columns:40px minmax(20px,1fr) 75px;align-items:center;gap:.6rem;font-size:.89rem;margin:.7rem 0}.barline div{height:9px;background:#eee8dd;border-radius:6px}.barline i{display:block;height:100%;background:#c89445;border-radius:inherit}.barline+.barline i{background:#9ea998}
-.lab{padding:.6rem 0}.lab input{width:100%;display:block;accent-color:var(--leaf);margin:1rem 0 .2rem;padding:0}.lab .buttons{margin:12px 0}.sim-result{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sim-result strong{font-size:1.8rem}.sim-result>span:last-child{color:var(--dim);font-size:.9rem}
-summary{cursor:pointer;font-weight:650}.case-row{display:grid;gap:3px;width:100%;text-align:left;margin:8px 0;padding:12px}.checklist{display:flex;gap:.6rem;flex-wrap:wrap;margin:0 0 1rem}.checklist label{cursor:pointer;background:#f6f2ea;padding:.36rem .55rem;border-radius:4px}.checklist input{accent-color:var(--leaf)}
-@media(max-width:780px){.frame{width:calc(100% - 28px)}#products{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.tile img{height:auto;aspect-ratio:1.7;object-fit:cover}.layout{grid-template-columns:170px minmax(0,1fr)}}
-@media(max-width:690px){.layout{display:block}.cover{margin:14px 0 20px;grid-template-columns:1.05fr .95fr}.cover-text{padding:18px 12px 19px 16px}.cover h1{font-size:29px}.cover p{font-size:.82rem;line-height:1.5}.cover p br{display:none}.cover>img{min-height:100%;max-height:none;height:100%}.cover button{font-size:.78rem;padding:.5rem}.mast{height:56px}.mast img{width:108px}.tile-text{padding:9px 12px}.tile-text strong{font-size:1.13rem}.shelf-head h2{font-size:1.26rem}.shelf-head span{font-size:.75rem}#producthead img{width:64px;height:55px}.workhead{align-items:start}.doclist{grid-template-columns:1fr}}
-@media print{#printout{letter-spacing:normal}}
+@font-face {
+  font-family: "Pretendard";
+  src: url("assets/PretendardVariable.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+}
+:root {
+  --ink: #292a29;
+  --leaf: #343735;
+  --paper: #fff;
+  --line: #e1e3df;
+  --dim: #626762;
+  --white: #fff;
+  --butter: #a78b70;
+  --wash: #f5f6f3;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  letter-spacing: -.012em;
+  font-synthesis: none;
+}
+[hidden] { display: none !important }
+.frame { max-width: 1176px; width: calc(100% - 80px) }
+button, input, select, textarea { border-color: var(--line); border-radius: 5px }
+button, label, .filter, summary, th { font-weight: 550 }
+button:hover { background: var(--wash); border-color: #a1a7a1 }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 2px solid #536a62; outline-offset: 3px;
+}
+button.primary:hover { background: #202321; color: white }
+.mast { height: 68px; gap: 16px }
+.mast .brand-home { background: none; border: 0; padding: 0; display: flex }
+.mast img { width: 126px }
+.mast span { font-size: .86rem; padding-left: 16px }
+.mast .plain, .back { background: transparent; border: 0; color: var(--dim); font-size: .86rem }
+.mast .plain:hover, .back:hover { text-decoration: underline }
+.cover {
+  display: grid; grid-template-columns: 1fr 1.05fr; align-items: center;
+  gap: clamp(28px, 5vw, 72px); padding: 38px 0; border-bottom: 1px solid var(--line);
+}
+.cover-text { padding-left: 2px }
+.cover h1, #producthead h1, .workhead h2, .shelf-head h2, .panel h3, .sectiontitle h3, aside h2 {
+  margin: 0; letter-spacing: -.035em; line-height: 1.3; font-weight: 600;
+}
+.cover h1 { font-size: clamp(36px, 3.85vw, 54px); font-weight: 530; line-height: 1.18 }
+.cover h1 span { display: block; font-size: .49em; color: var(--dim); font-weight: 460; letter-spacing: -.03em; margin-bottom: 5px }
+.cover p { margin: 14px 0 20px; font-size: 1rem; line-height: 1.65; color: var(--dim) }
+.cover > img { display: block; width: 100%; height: clamp(220px, 21vw, 279px); object-fit: cover; border-radius: 3px }
+.cover button { padding: .58rem .96rem; font-size: .91rem }
+.shelf-head { margin: 28px 0 15px }
+.shelf-head h2 { font-size: 1.35rem }
+#products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-bottom: 40px }
+.tile { display: block; text-align: left; padding: 0; border: 0; background: transparent; border-radius: 3px }
+.tile:hover { background: transparent }
+.tile img { display: block; width: 100%; aspect-ratio: 1.5; object-fit: cover; border-radius: 3px }
+.tile-text { display: grid; gap: 4px; padding: 12px 0 4px }
+.tile-text strong { font-size: 1.12rem; font-weight: 620; letter-spacing: -.025em }
+.tile-text strong span { font-weight: 450 }
+.tile:hover strong { text-decoration: underline; text-underline-offset: 4px }
+.tile-text small { font-weight: 450; font-size: .87rem }
+.back { margin: 14px 0 8px; padding: .4rem 0 }
+#producthead { display: flex; align-items: center; gap: 18px; margin-bottom: 20px }
+#producthead img { width: 78px; height: 68px; object-fit: cover; border-radius: 3px }
+#producthead h1 { font-size: clamp(23px, 2.25vw, 32px); margin-top: 3px }
+#producthead h1 span { font-weight: 420 }
+nav { gap: 28px; border: 0; border-bottom: 1px solid var(--line) }
+nav button { border-radius: 0; padding: 10px 1px; font-size: 1rem; border-bottom-width: 2px }
+nav button:hover { background: transparent; color: var(--ink) }
+nav button[aria-pressed=true] { color: var(--ink); border-color: var(--ink); font-weight: 650 }
+.layout { grid-template-columns: 208px minmax(0,1fr); gap: 32px; margin-top: 24px }
+aside { background: transparent; border: 0; border-right: 1px solid var(--line); border-radius: 0; padding: 0 18px 0 0 }
+.lot { background: transparent; border: 1px solid transparent; padding: .5rem .65rem }
+.lot[aria-pressed=true] { background: var(--wash); border-color: #c6cbc6; box-shadow: none; padding-left: .65rem }
+.eyebrow { color: var(--dim); font-size: .8rem; font-weight: 480 }
+.workhead { border: 0; padding: 0 0 .45rem }
+.workhead h2 { font-size: clamp(21px, 1.85vw, 28px); font-weight: 570 }
+.status { font-weight: 570; border-radius: 3px }
+.ok { background: #edf2ef; color: #40594a }
+.check { background: #f6eee7; color: #805438 }
+.hold { background: #f0f1f0; color: #555b56 }
+.gauge { border-radius: 6px }
+.gauge[aria-pressed=true], .versions .inrange, .doclist button[aria-pressed=true] {
+  background: var(--wash); border-color: #828c85; box-shadow: none;
+}
+.gauge strong, .sim-result strong { font-weight: 560; letter-spacing: -.035em }
+.gauge em { font-family: inherit }
+.gauge b, .finding b { font-weight: 600 }
+.rail, .inactive, .barline div { background: #e8eae7 }
+.rail i { background: #b7c3ba }
+.finding { background: var(--wash); border: 0; border-radius: 4px; padding: .7rem .9rem }
+.panel { border-radius: 6px; padding: 18px 20px }
+.panel h3 { margin-bottom: .8rem }
+.barline { display: grid; grid-template-columns: 40px minmax(20px,1fr) 75px; align-items: center; gap: .65rem; font-size: .91rem; margin: .85rem 0 }
+.barline div { height: 7px; border-radius: 4px }
+.barline i { display: block; height: 100%; border-radius: inherit; background: #646f68 }
+.barline + .barline i { background: #b1b9b3 }
+.lab { padding: .65rem 0 }
+.lab input { accent-color: var(--leaf); width: 100%; display: block; padding: 0; margin: 1rem 0 .25rem }
+.lab .buttons { margin: 12px 0 }
+.sim-result { display: flex; flex-wrap: wrap; align-items: center; gap: 10px }
+.sim-result strong { font-size: 1.85rem }
+.sim-result > span:last-child { font-size: .9rem; color: var(--dim) }
+summary { cursor: pointer }
+.case-row { display: grid; width: 100%; text-align: left; gap: 4px; margin: 8px 0; padding: 12px }
+.case-row strong { font-weight: 600 }
+.versions > div, .doclist button { background: #fff }
+th, .checklist label { background: var(--wash) }
+.checklist { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem }
+.checklist label { cursor: pointer; padding: .4rem .55rem; border-radius: 4px }
+.checklist input { accent-color: var(--leaf) }
+dialog { box-shadow: 0 12px 50px #2023201c }
+footer { font-size: .8rem }
+@media(max-width:850px) {
+  .frame { width: calc(100% - 40px) }
+  .layout { grid-template-columns: 168px minmax(0,1fr); gap: 18px }
+  #products { gap: 12px }
+}
+@media(max-width:690px) {
+  .frame { width: calc(100% - 32px) }
+  .mast { height: 54px; gap: 10px }
+  .mast img { width: 102px }
+  .mast span { font-size: .76rem; padding-left: 10px }
+  .cover { grid-template-columns: 1fr; gap: 19px; padding: 23px 0 20px }
+  .cover-text { padding: 0 }
+  .cover h1 { font-size: 36px }
+  .cover p { margin: 9px 0 12px; font-size: .95rem }
+  .cover p br { display: none }
+  .cover > img { height: auto; aspect-ratio: 3.1 }
+  .shelf-head { margin: 20px 0 12px }
+  #products { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 16px }
+  .tile-text { padding-top: 8px }
+  .tile-text strong { font-size: 1rem }
+  .layout { display: block; margin-top: 14px }
+  aside { border: 0; border-bottom: 1px solid var(--line); padding: 0 0 12px }
+  .lot { min-width: 112px; border-color: var(--line) }
+  #producthead img { width: 62px; height: 54px }
+  #producthead { margin-bottom: 12px }
+  nav { gap: 5px }
+  .workhead { align-items: start }
+  .gauge strong { font-size: clamp(22px, 6vw, 29px) }
+  .doclist { grid-template-columns: 1fr }
+  .panel { padding: 14px }
+}
+@media print { #printout { letter-spacing: normal } }
