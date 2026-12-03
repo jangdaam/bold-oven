@@ -1,13 +1,27 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preload" href="assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin><title>삼청동 디저트 생산 점검실 | 볼드인터내셔널</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css?v=3"><script defer src="data.js"></script><script defer src="search-index.js"></script><script defer src="engine.js"></script><script defer src="app.js?v=3"></script></head>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preload" href="assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin><title>삼청동 디저트 생산 점검실 | 볼드인터내셔널</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css?v=4"><script defer src="data.js"></script><script defer src="search-index.js"></script><script defer src="engine.js"></script><script defer src="app.js?v=4"></script></head>
 <body>
 <header><div class="frame mast"><button data-home class="brand-home" aria-label="제품 목록으로"><img src="assets/brand.jpg" alt="삼청동 에그롤"></button><span>볼드인터내셔널</span><button id="reset" class="plain">실습 초기화</button></div></header>
 <main class="frame">
 <section id="home" aria-label="생산 점검실 홈">
-<div class="cover"><div class="cover-text"><h1><span>삼청동 디저트</span>생산 점검실</h1><p>제품별로 굽는 시간과 온도를 확인하고,<br>기준을 벗어난 생산 기록을 찾아보세요.</p><button id="openChecks" class="primary"></button></div><img src="assets/collection.jpg" alt="삼청동 에그롤과 소샌드의 꽃무늬 선물 상자"></div>
+<div class="cover"><div class="cover-text"><h1><span>삼청동 디저트</span>생산 점검실</h1><p>제품별로 굽는 시간과 온도를 확인하고,<br>기준을 벗어난 생산 기록을 찾아보세요.</p>
+<div class="cover-actions">
+  <button id="openChecks" class="primary"></button>
+  <button id="openGuide" aria-haspopup="dialog" aria-controls="guide">사용설명</button>
+  <a href="https://samcheongdongstore.com/" target="_blank" rel="noopener noreferrer" aria-label="삼청동 에그롤 공식몰 (새 탭)">삼청동 에그롤 공식몰 <span aria-hidden="true">↗</span></a>
+</div></div><img src="assets/collection.jpg" alt="삼청동 에그롤과 소샌드의 꽃무늬 선물 상자"></div>
 <div class="shelf-head"><h2>제품별 생산 기록</h2></div><div id="products"></div></section>
 <div id="detail" hidden><button data-home class="back">←　제품 목록</button><div id="producthead"></div><nav id="tabs" aria-label="점검 업무"></nav>
 <div class="layout"><aside><div class="spread"><h2>생산 기록</h2><button id="add">회차 등록</button></div><label class="filter">보기<select id="filter"><option>전체</option><option>점검</option><option>보류</option><option>정상</option></select></label><div id="queue"></div></aside>
 <section id="workspace" aria-label="선택한 회차의 작업 내용"></section></div></div>
 <p id="notice" role="status"></p><footer>㈜볼드인터내셔널 <span>식품가공 훈련 포트폴리오</span></footer></main>
+<dialog id="guide" aria-labelledby="guide-title">
+  <h2 id="guide-title">생산 점검실 사용설명</h2>
+  <ol>
+    <li><strong>점검할 회차 열기</strong><p>첫 화면에서 ‘기준 이탈’을 누르고 에그롤 오리지널 B03을 선택하세요. 제품 사진을 누르면 해당 제품의 다른 생산 기록도 볼 수 있어요.</p></li>
+    <li><strong>굽기 조건 비교하기</strong><p>‘생산 기록’에서 굽는 시간을 선택하세요. B03은 75초로 기준 상한보다 3초 길어요. ‘굽기 조건 비교’에서 날짜를 바꾸면 같은 기록의 판정이 어떻게 달라지는지 볼 수 있어요.</p></li>
+    <li><strong>점검 근거를 남기고 보고서 저장하기</strong><p>‘점검과 조치’에서 유사 사례를 읽고 확인한 항목을 체크하세요. ‘점검 이력 저장’을 누른 뒤 ‘공유용 보고서 인쇄 / PDF’에서 보고서를 저장할 수 있어요.</p></li>
+  </ol>
+  <button id="closeGuide" autofocus>닫기</button>
+</dialog>
 <dialog id="dialog"><div id="dialogBody"></div><button id="close">닫기</button></dialog><section id="printout"></section></body></html>

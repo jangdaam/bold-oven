@@ -165,6 +165,8 @@ document.addEventListener('click',e=>{
  if(d.home!==undefined){onHome=true;tell('');draw();window.scrollTo(0,0)}
  else if(d.catalog!==undefined){const c=catalog[Number(d.catalog)];const group=orders().filter(o=>o.품목===c.product&&o.맛===c.flavor);tab=0;openProduct(group.find(x=>result(x).status==='점검')||group[0])}
  else if(b.id==='openChecks')showChecks();
+ else if(b.id==='openGuide')$('#guide').showModal();
+ else if(b.id==='closeGuide')$('#guide').close();
  else if(d.case){$('#dialog').close();tab=0;openProduct(orders().find(o=>o.회차===d.case))}
  else if(d.sim!==undefined){trialValue=Number(d.sim);$('#sim').value=d.sim;simFeedback()}
  else if(d.lot){choose(orders().find(x=>x.회차===d.lot));draw()}

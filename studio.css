@@ -45,6 +45,15 @@ button.primary:hover { background: #202321; color: white }
 .cover p { margin: 14px 0 20px; font-size: 1rem; line-height: 1.65; color: var(--dim) }
 .cover > img { display: block; width: 100%; height: clamp(220px, 21vw, 279px); object-fit: cover; border-radius: 3px }
 .cover button { padding: .58rem .96rem; font-size: .91rem }
+.cover-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px }
+.cover-actions a { display: inline-flex; align-items: center; gap: .4em; padding: .58rem .96rem; border: 1px solid var(--line); border-radius: 5px; color: var(--ink); text-decoration: none; font-size: .91rem; font-weight: 550 }
+.cover-actions a:hover { background: var(--wash); border-color: #a1a7a1 }
+.cover-actions a:focus-visible { outline: 2px solid #536a62; outline-offset: 3px }
+#guide { width: min(31rem, 92vw) }
+#guide ol { padding-inline-start: 1.5rem; margin: 1.25rem 0 }
+#guide li { margin-block: 1rem; padding-inline-start: .25rem }
+#guide li p { color: var(--dim); margin: .3rem 0 0; line-height: 1.6 }
+#closeGuide { display: block; margin-inline-start: auto }
 .shelf-head { margin: 28px 0 15px }
 .shelf-head h2 { font-size: 1.35rem }
 #products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-bottom: 40px }
