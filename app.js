@@ -43,7 +43,9 @@ function showChecks(){
   }).join('');
   $('#dialog').showModal();
 }
-const orders=()=>[...KIT.orders,...db.added.map(x=>x.order)];
+const inPeriod=day=>typeof day==='string' && /^\d{4}-\d{2}-\d{2}$/.test(day) && day>=KIT.period.start && day<=KIT.period.end;
+const allOrders=()=>[...KIT.orders,...db.added.map(x=>x.order)];
+const orders=()=>allOrders().filter(o=>inPeriod(o.생산일));
 const logs=()=>[...KIT.logs,...db.added.map(x=>x.log)];
 const current=()=>orders().find(o=>o.회차===id);
 const result=o=>Oven.compare(o,logs());
@@ -117,7 +119,7 @@ function standards(o,r){
   const specs=Oven.editions(o);
   const days=[...new Set(specs.flatMap((s,i)=>i===0&&specs.length>1?[s.종료일]:[s.시작일]))];
   return `<div class="sectiontitle"><h3>작업기준 적용일 비교</h3><span>${esc(o.맛)} / ${esc(o.설비)}</span></div>
-  <section class="panel"><div class="spread wrap"><label>비교 기준일 <input id="trial" type="date" value="${esc(date)}"></label><div class="buttons">${days.map(day=>`<button data-date="${day}">${Number(day.slice(5,7))}월 ${Number(day.slice(8))}일</button>`).join('')}<button data-date="${o.생산일}">생산일 복귀</button></div></div>
+  <section class="panel"><div class="spread wrap"><label>비교 기준일 <input id="trial" type="date" min="${KIT.period.start}" max="${KIT.period.end}" value="${esc(date)}"></label><div class="buttons">${days.map(day=>`<button data-date="${day}">${Number(day.slice(5,7))}월 ${Number(day.slice(8))}일</button>`).join('')}<button data-date="${o.생산일}">생산일 복귀</button></div></div>
   <p class="sub">원기록을 고정하고 날짜만 바꿔 적용되는 기준을 비교합니다.</p><div class="versions">${specs.map(s=>`<div class="${test.valid.includes(s)?'inrange':''}"><strong>${esc(s.버전)}</strong><span>${s.시작일} — ${s.종료일}</span><small>${test.valid.includes(s)?'비교일 포함':'적용 기간 밖'}</small></div>`).join('')||'<p>품목·맛·설비가 일치하는 작업기준이 없습니다.</p>'}</div></section>
   <section class="panel"><div class="spread wrap"><h3>생산 조건 시험</h3><div class="buttons">${pick('metric',metric,Oven.fields.map(x=>x.name))}</div></div>${simulator(m)}</section>
   <details class="panel"><summary>날짜별 기준값 자세히 보기</summary>
@@ -141,11 +143,11 @@ function response(o,r){
  <div class="buttons prompts"><button data-query="굽는 시간이 길었음">굽는 시간이 길었음</button><button data-query="작업 시작 누락">작업 시작 누락</button></div>
  <div class="doclist">${matches.map(({doc:d})=>`<button data-doc="${esc(d.문서)}" aria-pressed="${chosen===d.문서}"><b>${esc(d.문서)}　${esc(d.구분)}</b><small>${esc(d.버전)} / ${esc(d.절)}</small><span>${esc(d.원문)}</span></button>`).join('')||'<p>이 품목과 설비, 항목에 맞는 검색 결과가 없습니다. 보류 사유를 남길 수 있습니다.</p>'}</div></section>
  <section class="panel"><h3>점검한 내용 남기기</h3><form id="record"><div class="checklist">${checkItems(m).map(task=>`<label><input type="checkbox" data-task="${esc(task)}" ${tasks.has(task)?'checked':''}> ${esc(task)}</label>`).join('')}</div><label>판단 <select id="decision"><option ${canAdopt?'':'disabled'} ${decision==='채택'?'selected':''}>채택</option><option ${decision==='보류'?'selected':''}>보류</option></select></label><label class="stack">근거와 후속 점검 사항<textarea id="memo" maxlength="600" required rows="2">${esc(draft)}</textarea></label><div class="buttons"><button type="button" id="suggest">초안 채우기</button><button class="primary">점검 이력 저장</button></div></form></section>
- <section class="panel"><div class="spread wrap"><h3>저장한 이력　${notes.length}건</h3>${notes.length?'<button id="print">공유용 보고서 인쇄 / PDF</button>':''}</div>${notes.map(n=>`<article><b>${esc(n.decision)}　${esc(n.ref||'근거 문서 없음')}</b><small>${esc(n.when)} / ${esc(n.metric)} / 기준 ${esc(n.version)}</small><p>${esc(n.memo)}</p>${n.tasks?.length?'<small>확인한 항목　'+n.tasks.map(esc).join(', ')+'</small>':''}</article>`).join('')||'<p class="sub">이 회차의 점검 이력이 없습니다.</p>'}</section>`;
+ <section class="panel"><div class="spread wrap"><h3>저장한 이력　${notes.length}건</h3>${notes.length?'<button id="print">공유용 보고서 인쇄 / PDF</button>':''}</div>${notes.map((n,i)=>`<article><b>${esc(n.decision)}　${esc(n.ref||'근거 문서 없음')}</b><small>점검 ${notes.length-i} / ${esc(n.metric)} / 기준 ${esc(n.version)}</small><p>${esc(n.memo)}</p>${n.tasks?.length?'<small>확인한 항목　'+n.tasks.map(esc).join(', ')+'</small>':''}</article>`).join('')||'<p class="sub">이 회차의 점검 이력이 없습니다.</p>'}</section>`;
 }
 function showForm(){
  const choices=[...new Set(KIT.orders.map(o=>o.품목+' / '+o.맛))];
- $('#dialogBody').innerHTML=`<h2>생산 회차 등록</h2><p>선택한 제품의 예시 값을 확인하고 등록하세요.</p><form id="newlot"><div class="formgrid"><label>회차번호<input name="batch" required pattern="[A-Za-z0-9_\\\\-]{1,20}" value="B${Math.max(10,...orders().map(o=>Number(o.회차.match(/^B(\d+)$/)?.[1])||0))+1}"></label><label>생산일<input type="date" name="day" value="2026-12-15" required></label><label>제품 사양<select name="variant">${choices.map(c=>'<option '+(c===product+' / '+flavor?'selected':'')+'>'+esc(c)+'</option>').join('')}</select></label><label>설비<input value="OVEN-A" readonly></label><label>투입량<input type="number" step="any" min=".000001" name="weight" value="2" required></label><label>투입 단위<select name="weightUnit"><option>kg</option><option>g</option></select></label><label>온도 (°C)<input type="number" step="any" name="temp" value="160" required></label><label>가열시간<input type="number" name="duration" min=".000001" step="any" value="1.25" required></label><label>시간 단위<select name="timeUnit"><option>분</option><option>초</option></select></label></div><p id="formError" role="status"></p><button class="primary">등록</button></form>`;
+ $('#dialogBody').innerHTML=`<h2>생산 회차 등록</h2><p>선택한 제품의 예시 값을 확인하고 등록하세요.</p><form id="newlot"><div class="formgrid"><label>회차번호<input name="batch" required pattern="[A-Za-z0-9_\\\\-]{1,20}" value="B${Math.max(10,...allOrders().map(o=>Number(o.회차.match(/^B(\d+)$/)?.[1])||0))+1}"></label><label>생산일<input type="date" name="day" min="${KIT.period.start}" max="${KIT.period.end}" value="${KIT.period.end}" required></label><label>제품 사양<select name="variant">${choices.map(c=>'<option '+(c===product+' / '+flavor?'selected':'')+'>'+esc(c)+'</option>').join('')}</select></label><label>설비<input value="OVEN-A" readonly></label><label>투입량<input type="number" step="any" min=".000001" name="weight" value="2" required></label><label>투입 단위<select name="weightUnit"><option>kg</option><option>g</option></select></label><label>온도 (°C)<input type="number" step="any" name="temp" value="160" required></label><label>가열시간<input type="number" name="duration" min=".000001" step="any" value="1.25" required></label><label>시간 단위<select name="timeUnit"><option>분</option><option>초</option></select></label></div><p id="formError" role="status"></p><button class="primary">등록</button></form>`;
  const seedForm=()=>{
    const form=$('#newlot'), [p,f]=form.elements.variant.value.split(' / ');
    const sample=KIT.orders.find(o=>o.품목===p&&o.맛===f);
@@ -157,7 +159,7 @@ function showForm(){
 }
 function printReport(){
  const notes=db.notes.filter(n=>n.id===id), o=current();
- $('#printout').innerHTML=`<p>볼드인터내셔널 생산품질부</p><h1>설비 운전 점검 보고서</h1><p>${esc(id)} / ${esc(o.품목)} ${esc(o.맛)} / 생산일 ${esc(o.생산일)}</p>${table(['항목','운전 기록','판정','판단','근거 문서','확인한 항목','저장일시'],notes.map(n=>[n.metric,n.raw,n.status+' / '+n.reason,n.decision,n.ref||'—',(n.tasks||[]).join(', ')||'—',n.when]))}<p>공유본에는 회차의 확인값과 문서 참조를 수록합니다. 내부 메모와 매뉴얼 전문은 브라우저 이력에서 조회합니다.</p>`;
+ $('#printout').innerHTML=`<p>볼드인터내셔널 생산품질부</p><h1>설비 운전 점검 보고서</h1><p>${esc(id)} / ${esc(o.품목)} ${esc(o.맛)} / 생산일 ${esc(o.생산일)}</p>${table(['항목','운전 기록','판정','판단','근거 문서','확인한 항목','점검 순번'],notes.map((n,i)=>[n.metric,n.raw,n.status+' / '+n.reason,n.decision,n.ref||'—',(n.tasks||[]).join(', ')||'—',notes.length-i]))}<p>공유본에는 회차의 확인값과 문서 참조를 수록합니다. 내부 메모와 매뉴얼 전문은 브라우저 이력에서 조회합니다.</p>`;
  window.print();
 }
 document.addEventListener('click',e=>{
@@ -187,7 +189,13 @@ document.addEventListener('change',e=>{
  if(e.target.id==='peer'){peer=e.target.value;draw()}
  if(e.target.dataset.task){if(e.target.checked)tasks.add(e.target.dataset.task);else tasks.delete(e.target.dataset.task)}
  if(e.target.id==='decision')decision=e.target.value;
- if(e.target.id==='trial'){trialDate=e.target.value||current().생산일;trialValue=null;draw()}
+ if(e.target.id==='trial'){
+   if(e.target.value && (!e.target.validity.valid || !inPeriod(e.target.value))){
+     e.target.value=trialDate||current().생산일;
+     tell('비교 기준일은 11월 21일부터 12월 2일까지 선택해 주세요.');return;
+   }
+   trialDate=e.target.value||current().생산일;trialValue=null;tell('');draw();
+ }
  if(e.target.id==='filter'){filter=e.target.value;const options=relevantOrders().filter(o=>filter==='전체'||result(o).status===filter);if(options.length&&!options.some(o=>o.회차===id))choose(options[0]);draw()}
 });
 document.addEventListener('submit',e=>{
@@ -195,6 +203,7 @@ document.addEventListener('submit',e=>{
  if(e.target.id==='search'){const term=$('#query').value.trim();clearSearch();query=term;draw()}
  if(e.target.id==='newlot'){
    const f=Object.fromEntries(new FormData(e.target)), batch=f.batch.trim().toUpperCase(), latest=read();
+   if(!inPeriod(f.day) || !e.target.elements.day.validity.valid){$('#formError').textContent='생산일은 11월 21일부터 12월 2일까지 선택해 주세요.';return}
    if([...KIT.orders,...latest.added.map(x=>x.order)].some(o=>o.회차===batch)){$('#formError').textContent='이미 등록한 회차번호입니다.';return}
    const [품목,맛]=f.variant.split(' / '),order={회차:batch,품목,맛,생산일:f.day,설비:'OVEN-A'};
    const log={회차:batch,투입량:f.weight,투입단위:f.weightUnit,온도:f.temp,시간:f.duration,시간단위:f.timeUnit};
